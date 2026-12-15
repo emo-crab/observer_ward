@@ -58,7 +58,7 @@ fn preprocess_expression(expr: &str) -> String {
 }
 
 /// Build a CEL context with nuclei-compatible functions and variables.
-fn build_context(vars: &DslVariables) -> Context<'static> {
+fn build_context(vars: &DslVariables) -> Context<'static,'static> {
   let mut ctx = Context::default();
 
   // Add response variables
@@ -88,66 +88,66 @@ fn build_context(vars: &DslVariables) -> Context<'static> {
 /// Register all nuclei-compatible DSL functions into the CEL context.
 fn register_nuclei_functions(ctx: &mut Context) {
   // String functions
-  ctx.add_function("tolower", dsl_tolower);
-  ctx.add_function("to_lower", dsl_tolower);
-  ctx.add_function("toupper", dsl_toupper);
-  ctx.add_function("to_upper", dsl_toupper);
-  ctx.add_function("trim", dsl_trim);
-  ctx.add_function("trim_left", dsl_trim_left);
-  ctx.add_function("trim_right", dsl_trim_right);
-  ctx.add_function("trim_space", dsl_trim_space);
-  ctx.add_function("trim_prefix", dsl_trim_prefix);
-  ctx.add_function("trim_suffix", dsl_trim_suffix);
-  ctx.add_function("reverse", dsl_reverse);
-  ctx.add_function("replace", dsl_replace);
-  ctx.add_function("replace_regex", dsl_replace_regex);
-  ctx.add_function("repeat", dsl_repeat);
-  ctx.add_function("split", dsl_split);
-  ctx.add_function("join", dsl_join);
-  ctx.add_function("concat", dsl_concat);
-  ctx.add_function("sort", dsl_sort);
-  ctx.add_function("uniq", dsl_uniq);
-  ctx.add_function("len", dsl_len);
+  ctx.add_function("tolower", dsl_tolower).unwrap_or_default();
+  ctx.add_function("to_lower", dsl_tolower).unwrap_or_default();
+  ctx.add_function("toupper", dsl_toupper).unwrap_or_default();
+  ctx.add_function("to_upper", dsl_toupper).unwrap_or_default();
+  ctx.add_function("trim", dsl_trim).unwrap_or_default();
+  ctx.add_function("trim_left", dsl_trim_left).unwrap_or_default();
+  ctx.add_function("trim_right", dsl_trim_right).unwrap_or_default();
+  ctx.add_function("trim_space", dsl_trim_space).unwrap_or_default();
+  ctx.add_function("trim_prefix", dsl_trim_prefix).unwrap_or_default();
+  ctx.add_function("trim_suffix", dsl_trim_suffix).unwrap_or_default();
+  ctx.add_function("reverse", dsl_reverse).unwrap_or_default();
+  ctx.add_function("replace", dsl_replace).unwrap_or_default();
+  ctx.add_function("replace_regex", dsl_replace_regex).unwrap_or_default();
+  ctx.add_function("repeat", dsl_repeat).unwrap_or_default();
+  ctx.add_function("split", dsl_split).unwrap_or_default();
+  ctx.add_function("join", dsl_join).unwrap_or_default();
+  ctx.add_function("concat", dsl_concat).unwrap_or_default();
+  ctx.add_function("sort", dsl_sort).unwrap_or_default();
+  ctx.add_function("uniq", dsl_uniq).unwrap_or_default();
+  ctx.add_function("len", dsl_len).unwrap_or_default();
 
   // Matching functions
-  ctx.add_function("contains_all", dsl_contains_all);
-  ctx.add_function("contains_any", dsl_contains_any);
-  ctx.add_function("starts_with", dsl_starts_with);
-  ctx.add_function("ends_with", dsl_ends_with);
-  ctx.add_function("regex", dsl_regex);
-  ctx.add_function("re", dsl_regex);
+  ctx.add_function("contains_all", dsl_contains_all).unwrap_or_default();
+  ctx.add_function("contains_any", dsl_contains_any).unwrap_or_default();
+  ctx.add_function("starts_with", dsl_starts_with).unwrap_or_default();
+  ctx.add_function("ends_with", dsl_ends_with).unwrap_or_default();
+  ctx.add_function("regex", dsl_regex).unwrap_or_default();
+  ctx.add_function("re", dsl_regex).unwrap_or_default();
 
   // Hash functions
-  ctx.add_function("md5", dsl_md5);
-  ctx.add_function("sha1", dsl_sha1);
-  ctx.add_function("sha256", dsl_sha256);
-  ctx.add_function("sha512", dsl_sha512);
-  ctx.add_function("mmh3", dsl_mmh3);
+  ctx.add_function("md5", dsl_md5).unwrap_or_default();
+  ctx.add_function("sha1", dsl_sha1).unwrap_or_default();
+  ctx.add_function("sha256", dsl_sha256).unwrap_or_default();
+  ctx.add_function("sha512", dsl_sha512).unwrap_or_default();
+  ctx.add_function("mmh3", dsl_mmh3).unwrap_or_default();
 
   // Encoding functions
-  ctx.add_function("base64", dsl_base64_encode);
-  ctx.add_function("base64_py", dsl_base64_py);
-  ctx.add_function("base64_decode", dsl_base64_decode);
-  ctx.add_function("url_encode", dsl_url_encode);
-  ctx.add_function("url_decode", dsl_url_decode);
-  ctx.add_function("hex_encode", dsl_hex_encode);
-  ctx.add_function("hex_decode", dsl_hex_decode);
-  ctx.add_function("html_escape", dsl_html_escape);
-  ctx.add_function("html_unescape", dsl_html_unescape);
+  ctx.add_function("base64", dsl_base64_encode).unwrap_or_default();
+  ctx.add_function("base64_py", dsl_base64_py).unwrap_or_default();
+  ctx.add_function("base64_decode", dsl_base64_decode).unwrap_or_default();
+  ctx.add_function("url_encode", dsl_url_encode).unwrap_or_default();
+  ctx.add_function("url_decode", dsl_url_decode).unwrap_or_default();
+  ctx.add_function("hex_encode", dsl_hex_encode).unwrap_or_default();
+  ctx.add_function("hex_decode", dsl_hex_decode).unwrap_or_default();
+  ctx.add_function("html_escape", dsl_html_escape).unwrap_or_default();
+  ctx.add_function("html_unescape", dsl_html_unescape).unwrap_or_default();
 
   // Conversion functions
-  ctx.add_function("to_number", dsl_to_number);
-  ctx.add_function("to_string", dsl_to_string);
+  ctx.add_function("to_number", dsl_to_number).unwrap_or_default();
+  ctx.add_function("to_string", dsl_to_string).unwrap_or_default();
 
   // Utility functions
-  ctx.add_function("rand_int", dsl_rand_int);
-  ctx.add_function("rand_text_alpha", dsl_rand_text_alpha);
-  ctx.add_function("rand_text_alphanumeric", dsl_rand_text_alphanumeric);
-  ctx.add_function("rand_base", dsl_rand_base);
-  ctx.add_function("generate_java_gadget", dsl_generate_java_gadget);
-  ctx.add_function("wait_for", dsl_wait_for);
-  ctx.add_function("print_debug", dsl_print_debug);
-  ctx.add_function("index", dsl_index);
+  ctx.add_function("rand_int", dsl_rand_int).unwrap_or_default();
+  ctx.add_function("rand_text_alpha", dsl_rand_text_alpha).unwrap_or_default();
+  ctx.add_function("rand_text_alphanumeric", dsl_rand_text_alphanumeric).unwrap_or_default();
+  ctx.add_function("rand_base", dsl_rand_base).unwrap_or_default();
+  ctx.add_function("generate_java_gadget", dsl_generate_java_gadget).unwrap_or_default();
+  ctx.add_function("wait_for", dsl_wait_for).unwrap_or_default();
+  ctx.add_function("print_debug", dsl_print_debug).unwrap_or_default();
+  ctx.add_function("index", dsl_index).unwrap_or_default();
 }
 
 // ---------------------------------------------------------------------------
